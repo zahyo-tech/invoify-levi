@@ -7,11 +7,11 @@ on:
 
 jobs:
   gate:
-    uses: zahyo-tech/levi-action/.github/workflows/verify-stage2.yml@3a92c25bc011350b9c54f999e7fc07cfc9490759
+    uses: zahyo-tech/levi-action/.github/workflows/verify-stage2.yml@9cc3e9139c93508a254b5d0b0bd1200a0140c0d7
     with:
       stage1_run_id: ${{ github.event.workflow_run.id }}
       policy_only: true
-      action_ref: "3a92c25bc011350b9c54f999e7fc07cfc9490759"
+      action_ref: "9cc3e9139c93508a254b5d0b0bd1200a0140c0d7"
     permissions:
       contents: read
       actions: read
