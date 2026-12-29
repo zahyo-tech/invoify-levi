@@ -7,11 +7,15 @@ on:
 
 jobs:
   gate:
-    uses: zahyo-tech/levi-action/.github/workflows/verify-stage2.yml@9cc3e9139c93508a254b5d0b0bd1200a0140c0d7
+    uses: zahyo-tech/levi-action/.github/workflows/verify-stage2.yml@45dc2a3d5340f254616dc2c816cac86612ba57b7
     with:
       stage1_run_id: ${{ github.event.workflow_run.id }}
-      policy_only: true
-      action_ref: "9cc3e9139c93508a254b5d0b0bd1200a0140c0d7"
+      policy_only: false
+      auto_byok: true
+      action_ref: "45dc2a3d5340f254616dc2c816cac86612ba57b7"
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
     permissions:
       contents: read
       actions: read

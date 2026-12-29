@@ -8,10 +8,10 @@ on:
 
 jobs:
   verify:
-    uses: zahyo-tech/levi-action/.github/workflows/verify-stage1.yml@9cc3e9139c93508a254b5d0b0bd1200a0140c0d7
+    uses: zahyo-tech/levi-action/.github/workflows/verify-stage1.yml@45dc2a3d5340f254616dc2c816cac86612ba57b7
     with:
       node_version: "24"
       skip_audit: true
-      action_ref: "9cc3e9139c93508a254b5d0b0bd1200a0140c0d7"
+      action_ref: "45dc2a3d5340f254616dc2c816cac86612ba57b7"
     permissions:
       contents: read
