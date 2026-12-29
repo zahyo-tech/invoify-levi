@@ -8,6 +8,7 @@ import Image from "next/image";
 
 // Assets
 import Logo from "@/public/assets/img/invoify-logo.svg";
+import { BRAND_CONFIG } from "@/custom/brand";
 
 // ShadCn
 import {
@@ -44,16 +45,38 @@ const BaseNavbar = () => {
     return (
         <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
             <nav className="container flex h-16 items-center justify-between gap-4">
-                <Link href="/" className="flex shrink-0 items-center">
-                    <Image
-                        src={Logo}
-                        alt="Invoify Logo"
-                        width={887}
-                        height={294}
-                        loading="eager"
-                        priority
-                        className="h-9 w-auto sm:h-10"
-                    />
+                <Link href="/" className="flex shrink-0 items-center gap-2.5">
+                    {BRAND_CONFIG.logoMode === "wordmark" ? (
+                        <span className="flex items-center gap-2.5">
+                            <span
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white"
+                                style={{ backgroundColor: BRAND_CONFIG.accentColor }}
+                                aria-hidden="true"
+                            >
+                                {BRAND_CONFIG.name.trim().slice(0, 2).toUpperCase()}
+                            </span>
+                            <span className="flex flex-col leading-tight">
+                                <span className="text-base font-semibold tracking-tight text-foreground">
+                                    {BRAND_CONFIG.name}
+                                </span>
+                                {BRAND_CONFIG.tagline ? (
+                                    <span className="text-xs text-muted-foreground">
+                                        {BRAND_CONFIG.tagline}
+                                    </span>
+                                ) : null}
+                            </span>
+                        </span>
+                    ) : (
+                        <Image
+                            src={Logo}
+                            alt={`${BRAND_CONFIG.name} Logo`}
+                            width={887}
+                            height={294}
+                            loading="eager"
+                            priority
+                            className="h-9 w-auto sm:h-10"
+                        />
+                    )}
                 </Link>
 
                 {/* ? DEV Only */}

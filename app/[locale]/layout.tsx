@@ -34,6 +34,7 @@ import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "@/i18n/messages";
 import { notFound } from "next/navigation";
+import { BRAND_CONFIG } from "@/custom/brand";
 
 /**
  * Per-locale metadata.
@@ -52,10 +53,13 @@ export async function generateMetadata(props: {
     const messages = await getMessages(locale);
     const meta = (messages as Record<string, Record<string, string>>)?.meta ?? {};
 
-    const title = meta.title ?? "Invoify | Free Invoice Generator";
+    const isCustomBrand = BRAND_CONFIG.name !== "Invoify";
+    const title = isCustomBrand
+        ? `${BRAND_CONFIG.name}${BRAND_CONFIG.tagline ? ` | ${BRAND_CONFIG.tagline}` : ""}`
+        : (meta.title ?? "Invoify | Free Invoice Generator");
     const description =
         meta.description ??
-        "Create invoices effortlessly with Invoify, the free invoice generator. Try it now!";
+        `Create invoices effortlessly with ${BRAND_CONFIG.name}.`;
 
     return {
         // Resolves every relative URL below, including the generated OG image.
@@ -70,7 +74,7 @@ export async function generateMetadata(props: {
         },
         openGraph: {
             type: "website",
-            siteName: "Invoify",
+            siteName: BRAND_CONFIG.name,
             title,
             description,
             url: localePath(locale),

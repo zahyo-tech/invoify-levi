@@ -1,5 +1,6 @@
 // Types
 import { SignatureColor, SignatureFont } from "@/types";
+import { BRAND_CONFIG } from "@/custom/brand";
 
 /**
  * Environment
@@ -187,13 +188,13 @@ export const SHORT_DATE_OPTIONS: Intl.DateTimeFormatOptions = {
  */
 export const FORM_DEFAULT_VALUES = {
   sender: {
-    name: "",
-    address: "",
-    zipCode: "",
-    city: "",
-    country: "",
-    email: "",
-    phone: "",
+    name: BRAND_CONFIG.defaultSender.name,
+    address: BRAND_CONFIG.defaultSender.address,
+    zipCode: BRAND_CONFIG.defaultSender.zipCode,
+    city: BRAND_CONFIG.defaultSender.city,
+    country: BRAND_CONFIG.defaultSender.country,
+    email: BRAND_CONFIG.defaultSender.email,
+    phone: BRAND_CONFIG.defaultSender.phone,
     customInputs: [],
   },
   receiver: {
@@ -220,7 +221,7 @@ export const FORM_DEFAULT_VALUES = {
         total: 0,
       },
     ],
-    currency: "USD",
+    currency: BRAND_CONFIG.defaultCurrency,
     language: "English",
     taxDetails: {
       amount: 0,
@@ -236,21 +237,19 @@ export const FORM_DEFAULT_VALUES = {
       costType: "amount",
     },
     paymentInformation: {
-      bankName: "",
-      accountName: "",
-      accountNumber: "",
+      bankName: BRAND_CONFIG.defaultBank.bankName,
+      accountName: BRAND_CONFIG.defaultBank.accountName,
+      accountNumber: BRAND_CONFIG.defaultBank.accountNumber,
     },
-    additionalNotes: "",
-    paymentTerms: "",
+    additionalNotes: BRAND_CONFIG.defaultNotes,
+    paymentTerms: BRAND_CONFIG.defaultPaymentTerms,
     totalAmountInWords: "",
-    pdfTemplate: 1,
-    // `as const` so fontId/density keep their literal types and satisfy the
-    // enums in ThemeSchema rather than widening to string.
+    pdfTemplate: BRAND_CONFIG.defaultPdfTemplate,
     theme: {
-      accentColor: "#4F46E5",
-      fontId: "outfit",
-      density: "comfortable",
-    } as const,
+      accentColor: BRAND_CONFIG.accentColor,
+      fontId: BRAND_CONFIG.fontId,
+      density: BRAND_CONFIG.density,
+    },
   },
 };
 

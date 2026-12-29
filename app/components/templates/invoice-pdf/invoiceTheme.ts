@@ -14,6 +14,8 @@
  * so one control covers both "twenty items must fit on one page" and "three
  * items look lost on all that paper".
  */
+import { BRAND_CONFIG } from "@/custom/brand";
+
 export type InvoiceDensity = "compact" | "comfortable" | "spacious";
 
 export type InvoiceFontId = "outfit" | "plexSans" | "sourceSerif" | "plexMono";
@@ -26,9 +28,9 @@ export type InvoiceTheme = {
 };
 
 export const DEFAULT_INVOICE_THEME: InvoiceTheme = {
-    accentColor: "#4F46E5",
-    fontId: "outfit",
-    density: "comfortable",
+    accentColor: BRAND_CONFIG.accentColor,
+    fontId: BRAND_CONFIG.fontId,
+    density: BRAND_CONFIG.density,
 };
 
 /** Offered in the gallery; a custom hex is also allowed. */

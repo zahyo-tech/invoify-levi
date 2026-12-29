@@ -1,0 +1,19 @@
+name: Levi Stage 2
+
+on:
+  workflow_run:
+    workflows: ["Levi Stage 1"]
+    types: [completed]
+
+jobs:
+  gate:
+    uses: zahyo-tech/levi-action/.github/workflows/verify-stage2.yml@35bc2c487349e1d34368b7dce326cfee2498c238
+    with:
+      stage1_run_id: ${{ github.event.workflow_run.id }}
+      policy_only: true
+      action_ref: "35bc2c487349e1d34368b7dce326cfee2498c238"
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      id-token: write

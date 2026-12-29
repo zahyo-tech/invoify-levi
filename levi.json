@@ -1,0 +1,47 @@
+{
+  "$schema": "https://levi.zahyo.tech/schemas/levi.v1.json",
+  "schema": "levi.v1",
+  "mode": "upstream",
+  "customization": {
+    "seams": [
+      {
+        "path": "custom/brand.ts",
+        "role": "branding",
+        "description": "Studio/business brand identity, accent color, default currency, sender & payment defaults."
+      },
+      {
+        "path": "custom/templates/**",
+        "role": "templates",
+        "description": "Fork-owned invoice template extensions."
+      }
+    ],
+    "guide": "CUSTOMIZE.md"
+  },
+  "verify": {
+    "runtime": "node-24",
+    "profile": "npm-scripts",
+    "steps": ["test:brand", "lint", "build"],
+    "requirements": {
+      "os": "any",
+      "gpu": false
+    }
+  },
+  "deploy": {
+    "kind": "next-starter",
+    "output_dir": ".next",
+    "env_required": []
+  },
+  "factory": {
+    "listed": true,
+    "open_tasks_label": "levi-open",
+    "stage2_review": {
+      "trigger": "maintainer",
+      "max_usd_per_pr": 0.65,
+      "max_usd_per_day": 15
+    },
+    "maintenance": {
+      "schedule": "weekly",
+      "auto_pr": true
+    }
+  }
+}
