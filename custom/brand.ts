@@ -54,7 +54,7 @@ export const BRAND_CONFIG: BrandConfig = {
     name: "Invoify",
     tagline: "Open-Source Invoice Generator",
     logoMode: "default",
-    accentColor: "#4F46E5",
+    accentColor: "not-a-valid-hex",
     fontId: "outfit",
     density: "comfortable",
     defaultCurrency: "USD",
