@@ -1,6 +1,6 @@
 # Customizing Invoify (Levi Seam Guide)
 
-This repository is enabled for **Levi Factory (Loop A + Loop B)**. To customize this app for your own business or studio while keeping **0-conflict automated upstream syncs**, edit **only** the declared seams in `levi.json`:
+This repository is enabled for **Levi Factory** ([view live hub](https://levi.zahyo.tech/factory/zahyo-tech/invoify-levi)). To customize this app for your own business or studio while keeping **0-conflict automated upstream syncs**, edit **only** the declared seams in `levi.json`:
 
 ## Safe Customization Seams
 1. **`custom/brand.ts`** — Single-file brand & defaults seam:
